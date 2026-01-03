@@ -7,7 +7,7 @@ This is a beginner level Library Management System built using Python.
 - Remove books
 - Search books
 - Display all books
-- Save and load books from a file
+- Save books to a file
 
 ## Concepts Used
 - Object-Oriented Programming (OOP)
