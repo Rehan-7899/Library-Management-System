@@ -33,9 +33,13 @@ class Library:
             print(f"{book} is on shelve {shelve}") 
             
     def save_books(self):
-        with open('Library_Books.txt', 'w') as lb:
-            for book in self.books:
-                lb.write(book+ "\n")
+        if self.no_books != 0:
+            with open('Library_Books.txt', 'w') as lb:
+                for book in self.books:
+                    lb.write(book+ "\n")
+            print("Books are saved successfully.")
+        else: 
+            print("No books are there to be saved.")    
          
     def show_info(self):
         if (self.no_books==0):
@@ -44,8 +48,21 @@ class Library:
             print(f"The library has {self.no_books} books and the books are: ")
             for books in self.books:
                 print(books)
+    
+    def load_books(self):
+        try:
+            with open ('Library_Books.txt', 'r') as f:
+                for line in f.readlines():
+                    self.books.append(line.strip())
+            self.no_books = len(self.books)
+            print("Books have been loaded successfully.")
+
+        except FileNotFoundError:
+            print("No saved library found")
+                
             
 l1=Library()
+l1.load_books()
 while (True):
     print("\n----- LIBRARY MENU -----")
     print("1. Add Book")
@@ -85,8 +102,6 @@ while (True):
         
     elif(choice==5):
         l1.save_books()
-        print("Books are saved successfully.")
-        
         
     elif(choice==6):
         print("Exiting from the Library")
